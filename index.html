@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ferretería Casa Tuchi en Martínez. Todo lo que necesitás para tu hogar, obra y reparaciones en Edison 500. Herramientas, materiales y nuestros famosos plumeros.">
+    <title>Ferretería Casa Tuchi | Martínez</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Variables de Color */
+        :root {
+            --azul-oscuro: #0B2545;
+            --amarillo-industrial: #FFC107;
+            --blanco: #FFFFFF;
+            --gris-metalico: #8D99AE;
+            --gris-fondo: #F4F4F9;
+            --texto-oscuro: #333333;
+        }
+
+        /* Reseteo y Estilos Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--texto-oscuro); background-color: var(--blanco); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Animaciones base */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Header y Navegación */
+        header { background-color: var(--azul-oscuro); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .logo { color: var(--amarillo-industrial); font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: var(--blanco); }
+        nav ul { display: flex; gap: 20px; }
+        nav ul li a { color: var(--blanco); font-weight: 600; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--amarillo-industrial); }
+        .menu-toggle { display: none; color: var(--blanco); font-size: 24px; cursor: pointer; }
+
+        /* Botones */
+        .btn { padding: 12px 25px; border-radius: 5px; font-weight: 600; font-family: 'Montserrat', sans-serif; cursor: pointer; transition: all 0.3s; display: inline-block; border: none; }
+        .btn-primary { background-color: var(--amarillo-industrial); color: var(--azul-oscuro); }
+        .btn-primary:hover { background-color: #e0a800; transform: translateY(-2px); }
+        .btn-secondary { background-color: transparent; border: 2px solid var(--blanco); color: var(--blanco); }
+        .btn-secondary:hover { background-color: var(--blanco); color: var(--azul-oscuro); }
+
+        /* Hero Section */
+        .hero { height: 100vh; background: linear-gradient(rgba(11, 37, 69, 0.8), rgba(11, 37, 69, 0.8)), url('https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 5%; color: var(--blanco); }
+        .hero h1 { font-size: 3.5rem; max-width: 900px; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 30px; color: #ddd; }
+        .hero-buttons { display: flex; gap: 15px; }
+
+        /* Secciones Generales */
+        .section { padding: 80px 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--azul-oscuro); margin-bottom: 50px; text-transform: uppercase; position: relative; }
+        .section-title::after { content: ''; width: 60px; height: 4px; background-color: var(--amarillo-industrial); display: block; margin: 10px auto 0; }
+
+        /* Sobre Nosotros */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .about-text p { margin-bottom: 15px; line-height: 1.6; font-size: 1.1rem; }
+        .about-img img { width: 100%; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* Productos Destacados */
+        .bg-gray { background-color: var(--gris-fondo); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .product-card { background: var(--blanco); padding: 30px 20px; text-align: center; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border-bottom: 4px solid transparent; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-bottom-color: var(--amarillo-industrial); }
+        .product-card i { font-size: 3rem; color: var(--azul-oscuro); margin-bottom: 15px; }
+        .product-card h3 { font-size: 1.1rem; color: var(--azul-oscuro); }
+
+        /* Sección Plumeros */
+        .plumeros-section { background: var(--azul-oscuro); color: var(--blanco); padding: 80px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .plumeros-text h2 { font-size: 2.8rem; color: var(--amarillo-industrial); margin-bottom: 20px; }
+        .plumeros-text p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 20px; color: #ddd; }
+        .plumeros-list li { margin-bottom: 10px; font-size: 1.1rem; }
+        .plumeros-list i { color: var(--amarillo-industrial); margin-right: 10px; }
+        .plumeros-img img { width: 100%; border-radius: 10px; border: 4px solid var(--amarillo-industrial); transform: rotate(2deg); transition: transform 0.3s; }
+        .plumeros-img img:hover { transform: rotate(0deg); }
+
+        /* Beneficios */
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .benefit-item { text-align: center; padding: 20px; }
+        .benefit-item i { font-size: 2.5rem; color: var(--amarillo-industrial); margin-bottom: 15px; background: var(--azul-oscuro); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; }
+        .benefit-item h3 { margin-bottom: 10px; color: var(--azul-oscuro); }
+
+        /* Opiniones */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card { background: var(--blanco); padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--gris-metalico); }
+        .stars { color: var(--amarillo-industrial); margin-bottom: 15px; }
+        .review-text { font-style: italic; color: #555; margin-bottom: 15px; line-height: 1.6; }
+        .review-author { font-weight: 600; color: var(--azul-oscuro); }
+
+        /* Galería */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .gallery-item { overflow: hidden; border-radius: 8px; height: 200px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* Contacto */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .contact-info { background: var(--azul-oscuro); color: var(--blanco); padding: 40px; border-radius: 10px; }
+        .contact-info h3 { color: var(--amarillo-industrial); margin-bottom: 20px; font-size: 1.5rem; }
+        .contact-item { display: flex; align-items: center; margin-bottom: 20px; font-size: 1.1rem; }
+        .contact-item i { font-size: 1.5rem; color: var(--amarillo-industrial); margin-right: 15px; width: 30px; text-align: center; }
+        .contact-item a:hover { color: var(--amarillo-industrial); text-decoration: underline; }
+        .map-container iframe { width: 100%; height: 100%; min-height: 350px; border-radius: 10px; border: none; }
+
+        /* Footer */
+        footer { background: #07182e; color: var(--blanco); text-align: center; padding: 30px 5%; }
+        .social-links { margin: 20px 0; }
+        .social-links a { color: var(--blanco); font-size: 1.5rem; margin: 0 10px; transition: color 0.3s; }
+        .social-links a:hover { color: var(--amarillo-industrial); }
+
+        /* WhatsApp Flotante */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; border-radius: 50%; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; font-size: 35px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 100; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; }
+            .about-grid, .plumeros-section, .contact-container { grid-template-columns: 1fr; }
+            nav ul { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--azul-oscuro); padding: 20px 0; text-align: center; }
+            nav ul.active { display: flex; }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Casa <span>Tuchi</span></div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#plumeros">Plumeros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero fade-in">
+        <h1>Todo lo que necesitás para tu hogar, obra y reparaciones lo encontrás en Casa Tuchi</h1>
+        <p>Atención personalizada, herramientas, materiales y soluciones para cada proyecto en Martínez.</p>
+        <div class="hero-buttons">
+            <a href="#productos" class="btn btn-primary">Ver productos</a>
+            <a href="https://wa.me/5491167850243?text=Hola%20Ferreter%C3%ADa%20Casa%20Tuchi,%20vi%20la%20p%C3%A1gina%20web%20y%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> Contactar por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="section fade-in">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1542013936693-884638332954?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Ferretería Casa Tuchi">
+            </div>
+            <div class="about-text">
+                <p>En <strong>Ferretería Casa Tuchi</strong> somos mucho más que un local de herramientas. Somos el comercio de confianza de Martínez que te asesora cuando se rompe un caño, tu guía experta antes de arrancar una obra y el mostrador donde siempre encontrás una solución a tu medida.</p>
+                <p>Ubicados estratégicamente en la calle Edison, contamos con años de experiencia en el rubro, lo que nos permite ofrecerte un <strong>amplio stock</strong> y, sobre todo, un <strong>asesoramiento cercano y personalizado</strong>. Ya sea que busques tornillería específica o equipamiento profesional, acá te ayudamos a elegir lo correcto.</p>
+                <p>Nuestra misión es simple: brindarte confianza, calidad y soluciones rápidas para que tus proyectos nunca se detengan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section id="productos" class="section bg-gray fade-in">
+        <h2 class="section-title">Nuestras Categorías</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <i class="fas fa-hammer"></i>
+                <h3>Herramientas Manuales</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Eléctricas</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-screwdriver"></i>
+                <h3>Tornillería</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-paint-roller"></i>
+                <h3>Pinturería</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Electricidad</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-faucet"></i>
+                <h3>Plomería</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-leaf"></i>
+                <h3>Jardinería</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-trowel-bricks"></i>
+                <h3>Construcción</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-fill-drip"></i>
+                <h3>Adhesivos y Selladores</h3>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-hard-hat"></i>
+                <h3>Seguridad Industrial</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Especial de Plumeros -->
+    <section id="plumeros" class="plumeros-section fade-in">
+        <div class="plumeros-text">
+            <h2>Los famosos plumeros de Casa Tuchi</h2>
+            <p>Porque no todo es construir y reparar. También te ayudamos a mantener tu hogar impecable. Descubrí nuestra línea exclusiva de plumeros, ideales para limpiar rincones difíciles, muebles, ventiladores y espacios altos con comodidad y total eficacia.</p>
+            <ul class="plumeros-list">
+                <li><i class="fas fa-check-circle"></i> Fibras de alta tecnología que atrapan el polvo en una pasada.</li>
+                <li><i class="fas fa-check-circle"></i> Mangos extensibles para llegar al techo y taparrollos sin esfuerzo.</li>
+                <li><i class="fas fa-check-circle"></i> Modelos livianos, duraderos y 100% lavables.</li>
+            </ul>
+            <br>
+            <a href="https://wa.me/5491167850243?text=Hola!%20Quer%C3%ADa%20consultar%20por%20los%20famosos%20plumeros%20de%20Casa%20Tuchi." target="_blank" class="btn btn-primary">Consultar stock por WhatsApp</a>
+        </div>
+        <div class="plumeros-img">
+            <img src="https://images.unsplash.com/photo-1584820927498-cafe2c1c969b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Plumeros modernos de colores">
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="section fade-in">
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <i class="fas fa-user-tie"></i>
+                <h3>Atención Personalizada</h3>
+                <p>Te asesoramos en el mostrador o de forma online.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-award"></i>
+                <h3>Calidad Garantizada</h3>
+                <p>Trabajamos con las marcas líderes del mercado.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-boxes"></i>
+                <h3>Amplio Stock</h3>
+                <p>Variedad inmediata para que no frenes tu trabajo.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-tags"></i>
+                <h3>Precios Competitivos</h3>
+                <p>Cuidamos tu presupuesto en cada compra.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-tools"></i>
+                <h3>Asesoramiento Técnico</h3>
+                <p>Resolvemos tus dudas con conocimiento real del rubro.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-truck-fast"></i>
+                <h3>Entrega Rápida</h3>
+                <p>Soluciones eficaces y a tiempo para el barrio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones de Clientes -->
+    <section class="section bg-gray fade-in">
+        <h2 class="section-title">Lo que dicen nuestros vecinos</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Excelente atención acá en Martínez. Fui buscando unos repuestos para una canilla vieja y el ferretero me dio exactamente lo que necesitaba y me explicó cómo cambiarlo."</p>
+                <p class="review-author">- Carlos M.</p>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"La ferretería es súper completa, tienen de todo. Fui especialmente a buscar uno de sus famosos plumeros extensibles para los techos altos y me resultó espectacular."</p>
+                <p class="review-author">- Laura G.</p>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p class="review-text">"Precios lógicos y re buena onda al atender. Queda en una excelente ubicación sobre Edison. Es mi lugar de confianza para cualquier arreglo."</p>
+                <p class="review-author">- Diego R.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="section fade-in">
+        <h2 class="section-title">Nuestra Ferretería</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Herramientas"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pinturas"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Local comercial"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tornillos"></div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section bg-gray fade-in">
+        <h2 class="section-title">Encontranos en Martínez</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contacto y Horarios</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Edison 500, B1640 Martínez,<br>Provincia de Buenos Aires.</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <p><a href="tel:1167850243">11 6785-0243</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <p><a href="https://wa.me/5491167850243" target="_blank">11 6785-0243</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <p><a href="#" target="_blank">Instagram: Ferretería Casa Tuchi</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Lunes a Viernes: 08:30 a 19:00 hs<br>Sábados: 09:00 a 14:00 hs</p>
+                </div>
+            </div>
+            <div class="map-container">
+                <!-- Mapa configurado dinámicamente para Edison 500, Martínez -->
+                <iframe src="https://maps.google.com/maps?q=Edison%20500,%20Mart%C3%ADnez,%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">Casa <span>Tuchi</span></div>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><strong><i class="fab fa-instagram"></i></strong></a>
+            <a href="https://wa.me/5491167850243" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 Ferretería Casa Tuchi. Todos los derechos reservados.</p>
+        <p><small>Edison 500, Martínez, Buenos Aires.</small></p>
+    </footer>
+
+    <!-- WhatsApp Flotante Directo al Teléfono del Ferretero -->
+    <a href="https://wa.me/5491167850243?text=Hola%20Ferreter%C3%ADa%20Casa%20Tuchi,%20les%20escribo%20desde%20la%20web%20para%20hacerles%20una%20consulta." class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts para Interactividad y Animaciones -->
+    <script>
+        // Menú Hamburguesa para móviles
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('#nav-menu li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Animaciones Fade-in al hacer scroll
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
